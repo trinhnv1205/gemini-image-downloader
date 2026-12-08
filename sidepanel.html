@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="extName">Gemini Image Downloader</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 data-i18n="pageTitle">Images</h1>
+      <p id="summary" class="sub" data-i18n="summaryLoading">Looking for images…</p>
+    </div>
+    <button id="refresh" class="icon-btn" type="button" data-i18n-title="refreshLabel" data-i18n-aria-label="refreshLabel" title="Refresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+    </button>
+  </header>
+
+  <div id="notice" class="notice" hidden>
+    <p id="noticeText"></p>
+    <button id="openGemini" class="btn btn-secondary" type="button" data-i18n="openGemini" hidden>Open Gemini</button>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <label class="check-all" data-i18n-title="selectAllHint" title="Select or clear every image">
+      <input id="selectAll" type="checkbox" disabled>
+      <span data-i18n="selectAll">Select all</span>
+    </label>
+    <button id="scan" class="btn btn-ghost" type="button" data-i18n-title="loadAllHint" data-i18n="loadAll" title="Scroll the page to find every image, including older ones">Load all</button>
+  </div>
+
+  <div id="progress" class="progress" hidden>
+    <span id="progressText"></span>
+    <button id="cancelScan" class="btn btn-ghost" type="button" data-i18n="stop">Stop</button>
+  </div>
+
+  <main id="grid" class="grid" data-i18n-aria-label="gridLabel" aria-label="Images on this page"></main>
+
+  <footer>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <button id="download" class="btn btn-primary btn-block" type="button" data-i18n="selectToDownload" disabled>Select images to download</button>
+  </footer>
+
+  <script src="utils.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

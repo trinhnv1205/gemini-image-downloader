@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "Gemini Image Downloader"
+  },
+  "extDesc": {
+    "message": "Geminiのチャットとライブラリから画像を選んでダウンロード。サイドパネルから操作できます。"
+  },
+  "actionTitle": {
+    "message": "Gemini Image Downloaderを開く"
+  },
+  "pageTitle": {
+    "message": "画像"
+  },
+  "summaryLoading": {
+    "message": "画像を探しています…"
+  },
+  "summaryNotGemini": {
+    "message": "Geminiのページではありません"
+  },
+  "summaryNone": {
+    "message": "まだ画像が見つかりません"
+  },
+  "summaryFull": {
+    "message": "$1 · $2 件選択中"
+  },
+  "imageCount_one": {
+    "message": "$1 枚"
+  },
+  "imageCount_other": {
+    "message": "$1 枚"
+  },
+  "refreshLabel": {
+    "message": "更新"
+  },
+  "selectAllHint": {
+    "message": "すべての画像を選択または解除"
+  },
+  "selectAll": {
+    "message": "すべて選択"
+  },
+  "loadAll": {
+    "message": "すべて読み込む"
+  },
+  "loadAllHint": {
+    "message": "ページをスクロールして、古い画像を含むすべての画像を探します"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "gridLabel": {
+    "message": "このページの画像"
+  },
+  "imageLabel": {
+    "message": "画像 $1"
+  },
+  "tileTitle": {
+    "message": "クリックで選択 · 長押しでコピー"
+  },
+  "emptyOnGemini": {
+    "message": "まだ画像がありません。チャットをスクロールするか、「すべて読み込む」をクリックしてください。"
+  },
+  "openGemini": {
+    "message": "Geminiを開く"
+  },
+  "noticeNotGemini": {
+    "message": "このウィンドウでGeminiを開くと画像が表示されます。"
+  },
+  "noticeCantRead": {
+    "message": "このページを読み取れません。Geminiのタブを再読み込みしてから、更新を押してください。"
+  },
+  "nothingFound": {
+    "message": "まだ見つかりません。チャットをスクロールするか、「すべて読み込む」をクリックしてください。"
+  },
+  "scrollingPage": {
+    "message": "スクロールして画像を探しています…"
+  },
+  "scrollingCount": {
+    "message": "スクロール中… 現在 $1"
+  },
+  "stopping": {
+    "message": "停止しています…"
+  },
+  "stoppedFound": {
+    "message": "停止しました。$1 見つかりました。"
+  },
+  "foundText": {
+    "message": "$1 見つかりました。"
+  },
+  "noImagesOnPage": {
+    "message": "このページに画像は見つかりませんでした。"
+  },
+  "scanFailed": {
+    "message": "このページをスキャンできませんでした。Geminiのタブを再読み込みして、もう一度お試しください。"
+  },
+  "copying": {
+    "message": "画像をコピーしています…"
+  },
+  "copied": {
+    "message": "画像をクリップボードにコピーしました。好きな場所に貼り付けられます。"
+  },
+  "copyFailed": {
+    "message": "この画像はコピーできませんでした。"
+  },
+  "downloading": {
+    "message": "ダウンロード中…"
+  },
+  "selectToDownload": {
+    "message": "ダウンロードする画像を選択してください"
+  },
+  "selectUpTo": {
+    "message": "一度に選択できるのは $1 枚までです"
+  },
+  "downloadCount_one": {
+    "message": "$1 枚をダウンロード"
+  },
+  "downloadCount_other": {
+    "message": "$1 枚をダウンロード"
+  },
+  "savedTo": {
+    "message": "Downloads/gemini-images に保存しました"
+  },
+  "savedPartial": {
+    "message": "$1: $2 枚保存、$3 枚失敗しました。"
+  },
+  "savedAll": {
+    "message": "$1: $2"
+  },
+  "downloadFailed": {
+    "message": "ダウンロードに失敗しました。"
+  },
+  "downloadFailedWith": {
+    "message": "ダウンロードに失敗しました: $1"
+  }
+}

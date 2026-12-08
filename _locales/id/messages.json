@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "Gemini Image Downloader"
+  },
+  "extDesc": {
+    "message": "Pilih dan unduh gambar dari obrolan Gemini dan Pustaka Anda, langsung dari Side Panel."
+  },
+  "actionTitle": {
+    "message": "Buka Gemini Image Downloader"
+  },
+  "pageTitle": {
+    "message": "Gambar"
+  },
+  "summaryLoading": {
+    "message": "Mencari gambar…"
+  },
+  "summaryNotGemini": {
+    "message": "Tidak di Gemini"
+  },
+  "summaryNone": {
+    "message": "Belum ada gambar yang ditemukan"
+  },
+  "summaryFull": {
+    "message": "$1 · $2 dipilih"
+  },
+  "imageCount_one": {
+    "message": "$1 gambar"
+  },
+  "imageCount_other": {
+    "message": "$1 gambar"
+  },
+  "refreshLabel": {
+    "message": "Segarkan"
+  },
+  "selectAllHint": {
+    "message": "Pilih atau batalkan semua gambar"
+  },
+  "selectAll": {
+    "message": "Pilih semua"
+  },
+  "loadAll": {
+    "message": "Muat semua"
+  },
+  "loadAllHint": {
+    "message": "Gulir halaman untuk menemukan semua gambar, termasuk yang lama"
+  },
+  "stop": {
+    "message": "Berhenti"
+  },
+  "gridLabel": {
+    "message": "Gambar di halaman ini"
+  },
+  "imageLabel": {
+    "message": "Gambar $1"
+  },
+  "tileTitle": {
+    "message": "Klik untuk memilih · Tahan untuk menyalin"
+  },
+  "emptyOnGemini": {
+    "message": "Belum ada gambar. Gulir obrolan, atau klik \"Muat semua\"."
+  },
+  "openGemini": {
+    "message": "Buka Gemini"
+  },
+  "noticeNotGemini": {
+    "message": "Buka Gemini di jendela ini untuk melihat gambarnya."
+  },
+  "noticeCantRead": {
+    "message": "Halaman ini tidak bisa dibaca. Muat ulang tab Gemini, lalu klik segarkan."
+  },
+  "nothingFound": {
+    "message": "Belum ada yang ditemukan. Gulir obrolan, atau klik \"Muat semua\"."
+  },
+  "scrollingPage": {
+    "message": "Menggulir untuk mencari gambar…"
+  },
+  "scrollingCount": {
+    "message": "Menggulir… $1 sejauh ini"
+  },
+  "stopping": {
+    "message": "Menghentikan…"
+  },
+  "stoppedFound": {
+    "message": "Dihentikan. Ditemukan $1."
+  },
+  "foundText": {
+    "message": "Ditemukan $1."
+  },
+  "noImagesOnPage": {
+    "message": "Tidak ada gambar yang ditemukan di halaman ini."
+  },
+  "scanFailed": {
+    "message": "Halaman ini tidak bisa dipindai. Muat ulang tab Gemini lalu coba lagi."
+  },
+  "copying": {
+    "message": "Menyalin gambar…"
+  },
+  "copied": {
+    "message": "Gambar disalin ke clipboard. Tempel di mana saja."
+  },
+  "copyFailed": {
+    "message": "Gambar ini tidak bisa disalin."
+  },
+  "downloading": {
+    "message": "Mengunduh…"
+  },
+  "selectToDownload": {
+    "message": "Pilih gambar untuk diunduh"
+  },
+  "selectUpTo": {
+    "message": "Pilih hingga $1 sekaligus"
+  },
+  "downloadCount_one": {
+    "message": "Unduh $1 gambar"
+  },
+  "downloadCount_other": {
+    "message": "Unduh $1 gambar"
+  },
+  "savedTo": {
+    "message": "Disimpan ke Downloads/gemini-images"
+  },
+  "savedPartial": {
+    "message": "$1: $2 tersimpan, $3 gagal."
+  },
+  "savedAll": {
+    "message": "$1: $2"
+  },
+  "downloadFailed": {
+    "message": "Unduhan gagal."
+  },
+  "downloadFailedWith": {
+    "message": "Unduhan gagal: $1"
+  }
+}

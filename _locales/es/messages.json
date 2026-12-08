@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "Gemini Image Downloader"
+  },
+  "extDesc": {
+    "message": "Selecciona y descarga imágenes de tus chats y de tu biblioteca de Gemini desde el panel lateral."
+  },
+  "actionTitle": {
+    "message": "Abrir Gemini Image Downloader"
+  },
+  "pageTitle": {
+    "message": "Imágenes"
+  },
+  "summaryLoading": {
+    "message": "Buscando imágenes…"
+  },
+  "summaryNotGemini": {
+    "message": "No estás en Gemini"
+  },
+  "summaryNone": {
+    "message": "Aún no se encontraron imágenes"
+  },
+  "summaryFull": {
+    "message": "$1 · $2 seleccionadas"
+  },
+  "imageCount_one": {
+    "message": "$1 imagen"
+  },
+  "imageCount_other": {
+    "message": "$1 imágenes"
+  },
+  "refreshLabel": {
+    "message": "Actualizar"
+  },
+  "selectAllHint": {
+    "message": "Seleccionar o quitar la selección de todas las imágenes"
+  },
+  "selectAll": {
+    "message": "Seleccionar todo"
+  },
+  "loadAll": {
+    "message": "Cargar todas"
+  },
+  "loadAllHint": {
+    "message": "Desplázate por la página para encontrar todas las imágenes, incluidas las antiguas"
+  },
+  "stop": {
+    "message": "Detener"
+  },
+  "gridLabel": {
+    "message": "Imágenes de esta página"
+  },
+  "imageLabel": {
+    "message": "Imagen $1"
+  },
+  "tileTitle": {
+    "message": "Clic para seleccionar · Mantén pulsado para copiar"
+  },
+  "emptyOnGemini": {
+    "message": "Aún no hay imágenes. Desplázate por el chat o haz clic en \"Cargar todas\"."
+  },
+  "openGemini": {
+    "message": "Abrir Gemini"
+  },
+  "noticeNotGemini": {
+    "message": "Abre Gemini en esta ventana para ver sus imágenes."
+  },
+  "noticeCantRead": {
+    "message": "No se pudo leer esta página. Recarga la pestaña de Gemini y pulsa actualizar."
+  },
+  "nothingFound": {
+    "message": "Aún no se encontró nada. Desplázate por el chat o haz clic en \"Cargar todas\"."
+  },
+  "scrollingPage": {
+    "message": "Desplazando para buscar imágenes…"
+  },
+  "scrollingCount": {
+    "message": "Desplazando… $1 hasta ahora"
+  },
+  "stopping": {
+    "message": "Deteniendo…"
+  },
+  "stoppedFound": {
+    "message": "Detenido. Encontrado: $1."
+  },
+  "foundText": {
+    "message": "Encontrado: $1."
+  },
+  "noImagesOnPage": {
+    "message": "No se encontraron imágenes en esta página."
+  },
+  "scanFailed": {
+    "message": "No se pudo analizar esta página. Recarga la pestaña de Gemini e inténtalo de nuevo."
+  },
+  "copying": {
+    "message": "Copiando imagen…"
+  },
+  "copied": {
+    "message": "Imagen copiada al portapapeles. Pégala donde quieras."
+  },
+  "copyFailed": {
+    "message": "No se pudo copiar esta imagen."
+  },
+  "downloading": {
+    "message": "Descargando…"
+  },
+  "selectToDownload": {
+    "message": "Selecciona imágenes para descargar"
+  },
+  "selectUpTo": {
+    "message": "Selecciona hasta $1 a la vez"
+  },
+  "downloadCount_one": {
+    "message": "Descargar $1 imagen"
+  },
+  "downloadCount_other": {
+    "message": "Descargar $1 imágenes"
+  },
+  "savedTo": {
+    "message": "Guardado en Downloads/gemini-images"
+  },
+  "savedPartial": {
+    "message": "$1: $2 guardadas, $3 con error."
+  },
+  "savedAll": {
+    "message": "$1: $2"
+  },
+  "downloadFailed": {
+    "message": "Error al descargar."
+  },
+  "downloadFailedWith": {
+    "message": "Error al descargar: $1"
+  }
+}

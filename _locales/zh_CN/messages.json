@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "Gemini Image Downloader"
+  },
+  "extDesc": {
+    "message": "在侧边栏中选择并下载 Gemini 对话和资料库中的图片。"
+  },
+  "actionTitle": {
+    "message": "打开 Gemini Image Downloader"
+  },
+  "pageTitle": {
+    "message": "图片"
+  },
+  "summaryLoading": {
+    "message": "正在查找图片…"
+  },
+  "summaryNotGemini": {
+    "message": "当前不在 Gemini 页面"
+  },
+  "summaryNone": {
+    "message": "尚未找到图片"
+  },
+  "summaryFull": {
+    "message": "$1 · 已选择 $2 张"
+  },
+  "imageCount_one": {
+    "message": "$1 张图片"
+  },
+  "imageCount_other": {
+    "message": "$1 张图片"
+  },
+  "refreshLabel": {
+    "message": "刷新"
+  },
+  "selectAllHint": {
+    "message": "全选或取消全选图片"
+  },
+  "selectAll": {
+    "message": "全选"
+  },
+  "loadAll": {
+    "message": "加载全部"
+  },
+  "loadAllHint": {
+    "message": "滚动页面以找到所有图片，包括较早的图片"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "gridLabel": {
+    "message": "此页面上的图片"
+  },
+  "imageLabel": {
+    "message": "图片 $1"
+  },
+  "tileTitle": {
+    "message": "点击选择 · 长按复制"
+  },
+  "emptyOnGemini": {
+    "message": "暂无图片。请滚动对话，或点击“加载全部”。"
+  },
+  "openGemini": {
+    "message": "打开 Gemini"
+  },
+  "noticeNotGemini": {
+    "message": "请在此窗口中打开 Gemini 以查看图片。"
+  },
+  "noticeCantRead": {
+    "message": "无法读取此页面。请刷新 Gemini 标签页，然后点击刷新。"
+  },
+  "nothingFound": {
+    "message": "尚未找到内容。请滚动对话，或点击“加载全部”。"
+  },
+  "scrollingPage": {
+    "message": "正在滚动查找图片…"
+  },
+  "scrollingCount": {
+    "message": "正在滚动… 已找到 $1"
+  },
+  "stopping": {
+    "message": "正在停止…"
+  },
+  "stoppedFound": {
+    "message": "已停止。找到 $1。"
+  },
+  "foundText": {
+    "message": "找到 $1。"
+  },
+  "noImagesOnPage": {
+    "message": "此页面上未找到图片。"
+  },
+  "scanFailed": {
+    "message": "无法扫描此页面。请刷新 Gemini 标签页后重试。"
+  },
+  "copying": {
+    "message": "正在复制图片…"
+  },
+  "copied": {
+    "message": "图片已复制到剪贴板，可粘贴到任意位置。"
+  },
+  "copyFailed": {
+    "message": "无法复制此图片。"
+  },
+  "downloading": {
+    "message": "正在下载…"
+  },
+  "selectToDownload": {
+    "message": "选择要下载的图片"
+  },
+  "selectUpTo": {
+    "message": "每次最多选择 $1 张"
+  },
+  "downloadCount_one": {
+    "message": "下载 $1 张图片"
+  },
+  "downloadCount_other": {
+    "message": "下载 $1 张图片"
+  },
+  "savedTo": {
+    "message": "已保存到 Downloads/gemini-images"
+  },
+  "savedPartial": {
+    "message": "$1：已保存 $2 张，$3 张失败。"
+  },
+  "savedAll": {
+    "message": "$1：$2"
+  },
+  "downloadFailed": {
+    "message": "下载失败。"
+  },
+  "downloadFailedWith": {
+    "message": "下载失败：$1"
+  }
+}

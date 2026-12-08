@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "Gemini Image Downloader"
+  },
+  "extDesc": {
+    "message": "Chọn và tải ảnh từ các cuộc trò chuyện và Thư viện Gemini của bạn, ngay trong Side Panel."
+  },
+  "actionTitle": {
+    "message": "Mở Gemini Image Downloader"
+  },
+  "pageTitle": {
+    "message": "Ảnh"
+  },
+  "summaryLoading": {
+    "message": "Đang tìm ảnh…"
+  },
+  "summaryNotGemini": {
+    "message": "Không ở trang Gemini"
+  },
+  "summaryNone": {
+    "message": "Chưa tìm thấy ảnh nào"
+  },
+  "summaryFull": {
+    "message": "$1 · đã chọn $2"
+  },
+  "imageCount_one": {
+    "message": "$1 ảnh"
+  },
+  "imageCount_other": {
+    "message": "$1 ảnh"
+  },
+  "refreshLabel": {
+    "message": "Làm mới"
+  },
+  "selectAllHint": {
+    "message": "Chọn hoặc bỏ chọn tất cả ảnh"
+  },
+  "selectAll": {
+    "message": "Chọn tất cả"
+  },
+  "loadAll": {
+    "message": "Tải tất cả"
+  },
+  "loadAllHint": {
+    "message": "Cuộn trang để tìm mọi ảnh, kể cả ảnh cũ hơn"
+  },
+  "stop": {
+    "message": "Dừng"
+  },
+  "gridLabel": {
+    "message": "Ảnh trên trang này"
+  },
+  "imageLabel": {
+    "message": "Ảnh $1"
+  },
+  "tileTitle": {
+    "message": "Nhấn để chọn · Giữ để sao chép"
+  },
+  "emptyOnGemini": {
+    "message": "Chưa có ảnh. Hãy cuộn cuộc trò chuyện hoặc nhấn \"Tải tất cả\"."
+  },
+  "openGemini": {
+    "message": "Mở Gemini"
+  },
+  "noticeNotGemini": {
+    "message": "Mở Gemini trong cửa sổ này để xem ảnh."
+  },
+  "noticeCantRead": {
+    "message": "Không đọc được trang này. Hãy tải lại tab Gemini, rồi nhấn làm mới."
+  },
+  "nothingFound": {
+    "message": "Chưa tìm thấy gì. Hãy cuộn cuộc trò chuyện hoặc nhấn \"Tải tất cả\"."
+  },
+  "scrollingPage": {
+    "message": "Đang cuộn để tìm ảnh…"
+  },
+  "scrollingCount": {
+    "message": "Đang cuộn… đã thấy $1"
+  },
+  "stopping": {
+    "message": "Đang dừng…"
+  },
+  "stoppedFound": {
+    "message": "Đã dừng. Tìm thấy $1."
+  },
+  "foundText": {
+    "message": "Tìm thấy $1."
+  },
+  "noImagesOnPage": {
+    "message": "Không tìm thấy ảnh nào trên trang này."
+  },
+  "scanFailed": {
+    "message": "Không quét được trang này. Hãy tải lại tab Gemini rồi thử lại."
+  },
+  "copying": {
+    "message": "Đang sao chép ảnh…"
+  },
+  "copied": {
+    "message": "Đã chép ảnh vào clipboard. Dán vào bất kỳ đâu."
+  },
+  "copyFailed": {
+    "message": "Không sao chép được ảnh này."
+  },
+  "downloading": {
+    "message": "Đang tải xuống…"
+  },
+  "selectToDownload": {
+    "message": "Chọn ảnh để tải xuống"
+  },
+  "selectUpTo": {
+    "message": "Chọn tối đa $1 ảnh mỗi lần"
+  },
+  "downloadCount_one": {
+    "message": "Tải xuống $1 ảnh"
+  },
+  "downloadCount_other": {
+    "message": "Tải xuống $1 ảnh"
+  },
+  "savedTo": {
+    "message": "Đã lưu vào Downloads/gemini-images"
+  },
+  "savedPartial": {
+    "message": "$1: đã lưu $2, lỗi $3."
+  },
+  "savedAll": {
+    "message": "$1: $2"
+  },
+  "downloadFailed": {
+    "message": "Tải xuống thất bại."
+  },
+  "downloadFailedWith": {
+    "message": "Tải xuống thất bại: $1"
+  }
+}
