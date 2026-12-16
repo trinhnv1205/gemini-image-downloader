@@ -1,47 +1,92 @@
 # Gemini Image Downloader
 
-A Chrome extension (Manifest V3) that lets you select and download images you generated in the Gemini Library. The UI lives in the **Side Panel**.
+<p align="center">
+  <img src="icons/icon128.png" width="112" height="112" alt="Gemini Image Downloader icon">
+</p>
 
-## Installation
+<p align="center"><b>Download all your Gemini images in a few clicks.</b></p>
 
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select this folder (`gemini-addon`).
-4. If a Gemini page was already open before installing, reload it.
+<p align="center">
+  Pick the images you want in the Side Panel, hit <b>Download</b> — done.
+  You get the <b>full-size originals</b>, saved to <code>Downloads/gemini-images/</code>.
+  No right-clicking every picture one by one. No account. Nothing leaves your browser.
+</p>
+<p align="center">
+  Chrome extension (Manifest V3) · 10 languages · Requires Chrome 116+
+</p>
 
-Requires Chrome 116 or later.
+## Screenshots
 
-## Usage
+![Gemini page with the Side Panel listing images, 6 selected](images/screenshot-1-hero.png)
 
-1. Open Gemini (a chat at `https://gemini.google.com/app` or your Library) and sign in.
-2. Click the extension icon to open the Side Panel.
-3. The Side Panel lists the images on the page:
-   - Click an image (or its checkbox) to select it.
-   - **Select all** selects every image; click again to clear.
-   - **Load all** scrolls the page to load every image, then lists them. Use it on long chats or large Libraries.
-   - **Hold** an image for half a second to copy it to the clipboard (full size).
-   - **↻** (Refresh) re-reads what is currently on screen.
-4. Click **Download N images**.
+![How it works: open Gemini, click the icon, select and download](images/screenshot-2-how-it-works.png)
 
-When you switch to another Gemini tab, the list updates automatically.
+![Full-size files saved to Downloads/gemini-images with timestamped names](images/screenshot-3-full-size.png)
 
-## Where files are saved
+![Hold a thumbnail to copy the full-size image to the clipboard](images/screenshot-4-hold-to-copy.png)
 
-Images are saved to `Downloads/gemini-images/` as `gemini_YYYYMMDD-HHMMSS_NNN.png`. Library images are the original full-size files (`=s0`). Chat images are saved at full size as PNG.
+![Private by design: no data collection, runs only on Gemini](images/screenshot-5-privacy.png)
+
+## Features
+
+- **Select & download** — tick any images in the Side Panel, or **Select all**, then download them in one go.
+- **Load all** — scrolls the page for you to find every image, including older ones in long chats and large Libraries.
+- **Full-size files** — Library images download as the original file (`=s0`); chat images are saved full-size as PNG.
+- **Hold to copy** — hold a thumbnail for half a second to copy the full-size image to your clipboard.
+- **10 languages** — English, Tiếng Việt, Español, Français, Deutsch, Português (Brasil), Bahasa Indonesia, 日本語， 한국어， 中文（简体）. The UI follows your Chrome language.
+- **Private by design** — runs only on `gemini.google.com`, downloads only from Google's `lh3` image hosts, collects nothing. See [PRIVACY.md](PRIVACY.md).
+
+## Install (developer mode)
+
+1. Clone or download this repository.
+2. Open `chrome://extensions` in Chrome.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select this folder (`gemini-addon`).
+5. If a Gemini page was already open before installing, reload it.
+
+Then open [Gemini](https://gemini.google.com/app), sign in, and click the extension icon to open the Side Panel.
+
+## How to use
+
+1. Open a Gemini chat or your Library and sign in.
+2. Click the extension icon — the Side Panel lists the images on the page.
+3. Click images (or **Select all**) to choose them. Use **Load all** first on long chats / large Libraries.
+4. Click **Download N images**. Files land in `Downloads/gemini-images/` as `gemini_YYYYMMDD-HHMMSS_NNN.png`.
+5. Tip: **hold** a thumbnail to copy it to the clipboard instead of downloading.
+
+Switching to another Gemini tab updates the list automatically. The **↻** button re-reads the current screen.
+
+## Privacy
+
+Nothing is sent anywhere — the extension only downloads Gemini image URLs through your own browser. Full details: [PRIVACY.md](PRIVACY.md).
+
+## Permissions
+
+| Permission | Why |
+| --- | --- |
+| `downloads` | Save the selected images to `Downloads/gemini-images/` |
+| `sidePanel` | Show the image picker beside the Gemini page |
+| `scripting` | Read the image list from the open Gemini tab |
+| `clipboardWrite` | “Hold to copy” puts the full-size image on your clipboard |
+| Host access `gemini.google.com`, `lh3.google.com`, `lh3.googleusercontent.com` | Read the page and download the images from Google's image hosts |
+
+Security: the background script only accepts messages from this extension itself, and only downloads URLs on the `lh3.google.com` / `lh3.googleusercontent.com` hosts with a `/gg/` path.
 
 ## Project structure
 
 | File | Role |
-|------|------|
-| manifest.json | Extension manifest: permissions, Side Panel, icons |
-| background.js | Downloads files with `chrome.downloads` (up to 3 at a time) and fetches thumbnails for the Side Panel |
-| utils.js | Shared helpers: URL checks, full-size URL conversion, file naming |
-| content.js | Reads the image list on the Gemini page, makes previews of chat images, exports chat images (draws nothing on the page) |
-| sidepanel.html / .css / .js | Selection and download UI |
-| icons/ | Extension icons (16, 32, 48, 128 px) |
-| test/ | Unit tests for `utils.js` |
-| scripts/package.ps1 | Builds the distributable zip |
-| PRIVACY.md | Privacy policy |
+| --- | --- |
+| `manifest.json` | Extension manifest: permissions, Side Panel, icons |
+| `background.js` | Downloads files with `chrome.downloads` (up to 3 at a time) and fetches thumbnails for the Side Panel |
+| `utils.js` | Shared helpers: URL checks, full-size URL conversion, file naming |
+| `content.js` | Reads the image list on the Gemini page and exports chat images (draws nothing on the page) |
+| `sidepanel.html` / `.css` / `.js` | Selection and download UI |
+| `_locales/` | UI strings for 10 languages |
+| `icons/` | Extension icons (16, 32, 48, 128 px) |
+| `images/` | README demo screenshots |
+| `test/` | Unit tests (`npm test`) |
+| `scripts/package.ps1` | Builds the distributable zip |
+| `PRIVACY.md` | Privacy policy |
 
 ## Development
 
@@ -50,12 +95,17 @@ npm test            # run unit tests (node --test)
 npm run package     # build dist/gemini-image-downloader-<version>.zip (Windows PowerShell)
 ```
 
-Security: the background script only accepts messages from this extension itself, and only downloads URLs on the `lh3.google.com` (or `lh3.googleusercontent.com`) host with a `/gg/` path.
-
 ## Limitations
 
-- Only images currently on the page are listed (after scrolling to load them). Images deleted from the Library cannot be downloaded.
-- Avatars and icons are skipped. Images smaller than 100px are skipped too.
-- Gemini may change its DOM structure or image URL format. If that happens, update `content.js`.
+- Only images currently on the page are listed (after scrolling to load them). Deleted Library images cannot be downloaded.
+- Avatars, icons and images smaller than 100px are skipped.
 - You must be signed in to Gemini in the browser.
-- Nothing is sent anywhere. The extension only downloads Gemini image URLs through your own browser.
+- If Gemini changes its page structure or image URLs, `content.js` may need an update.
+
+## Disclaimer
+
+Gemini Image Downloader is an unofficial, independent extension. It is not affiliated with, endorsed, sponsored, or officially approved by Google. “Gemini” is a trademark of Google LLC.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
