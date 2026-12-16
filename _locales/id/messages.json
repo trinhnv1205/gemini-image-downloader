@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "Unduhan gagal: $1"
+  },
+  "cleanHint": {
+    "message": "Menghapus metadata dan secara opsional menghapus logo sudut atau menurunkan kualitas piksel sebelum menyimpan"
+  },
+  "cleanRemoveLogo": {
+    "message": "Hapus logo"
+  },
+  "cleanLabel": {
+    "message": "Bersihkan"
+  },
+  "cleanOff": {
+    "message": "Matikan"
+  },
+  "cleanMetadata": {
+    "message": "Hanya metadata"
+  },
+  "cleanMild": {
+    "message": "Ringan"
+  },
+  "cleanMedium": {
+    "message": "Sedang"
+  },
+  "cleanStrong": {
+    "message": "Kuat"
   }
 }

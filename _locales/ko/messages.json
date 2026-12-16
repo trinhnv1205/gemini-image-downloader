@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "다운로드 실패: $1"
+  },
+  "cleanHint": {
+    "message": "메타데이터를 제거하고 선택적으로 모서리 로고를 제거하거나 저장 전에 픽셀을 저하시킵니다"
+  },
+  "cleanRemoveLogo": {
+    "message": "로고 제거"
+  },
+  "cleanLabel": {
+    "message": "정리"
+  },
+  "cleanOff": {
+    "message": "끄기"
+  },
+  "cleanMetadata": {
+    "message": "메타데이터만"
+  },
+  "cleanMild": {
+    "message": "약함"
+  },
+  "cleanMedium": {
+    "message": "중간"
+  },
+  "cleanStrong": {
+    "message": "강함"
   }
 }

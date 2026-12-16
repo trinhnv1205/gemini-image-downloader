@@ -1,6 +1,6 @@
 # Privacy Policy — Gemini Image Downloader
 
-Last updated: 2026-12-08
+Last updated: 2026-12-16
 
 ## What the extension does with data
 

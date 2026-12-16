@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "ダウンロードに失敗しました: $1"
+  },
+  "cleanHint": {
+    "message": "メタデータを削除し、オプションでコーナーロゴを削除するか、保存する前にピクセルを低下させます"
+  },
+  "cleanRemoveLogo": {
+    "message": "ロゴを削除"
+  },
+  "cleanLabel": {
+    "message": "クリーン"
+  },
+  "cleanOff": {
+    "message": "オフ"
+  },
+  "cleanMetadata": {
+    "message": "メタデータのみ"
+  },
+  "cleanMild": {
+    "message": "軽い"
+  },
+  "cleanMedium": {
+    "message": "中"
+  },
+  "cleanStrong": {
+    "message": "強い"
   }
 }

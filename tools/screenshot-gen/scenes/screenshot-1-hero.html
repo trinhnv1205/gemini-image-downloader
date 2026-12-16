@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Library</title>
+<style>/* Inter (SIL OFL 1.1, see fonts/LICENSE-Inter.txt), bundled so it works offline and under the extension CSP. */
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); }
+
+/* Gemini Image Downloader — side panel.
+   Scale: 4 / 8 / 12 / 16 / 24 px spacing. Text 13–18 px. Controls at least 36 px tall. */
+
+:root {
+  --bg: #1f1f1f;
+  --surface: #2a2a2a;
+  --surface-2: #343434;
+  --border: #3c3c3c;
+  --text: #ececec;
+  --text-2: #b4b4b4;
+  --text-3: #8a8a8a;
+  --accent: #8ab4f8;
+  --accent-strong: #a8c7fa;
+  --on-accent: #101113;
+  --ok: #81c995;
+  --danger: #f28b82;
+  --radius: 12px;
+  --focus: 0 0 0 3px rgba(138, 180, 248, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 999px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  padding: 0 12px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(138, 180, 248, 0.12);
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #3d3d3d;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 15px;
+  height: 44px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.btn-primary:disabled {
+  background: var(--surface-2);
+  color: var(--text-3);
+  opacity: 1;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.icon-btn:disabled {
+  opacity: 0.4;
+}
+
+/* ---- Header ---- */
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* ---- Notice ---- */
+.notice {
+  margin: 0 20px 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.notice p {
+  margin: 0;
+  color: var(--text);
+}
+
+.notice .btn {
+  margin-top: 12px;
+}
+
+/* ---- Toolbar ---- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 12px 0 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.check-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.check-all input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.check-all input:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* ---- Progress ---- */
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---- Grid ---- */
+.grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.tile:hover {
+  border-color: var(--border);
+}
+
+.tile:active {
+  transform: scale(0.98);
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Selection tick, top-right corner */
+.tick {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.tile.selected {
+  border-color: var(--accent);
+}
+
+.tile.selected .tick {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tile.selected .tick::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--on-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.tile:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.tile.broken {
+  cursor: default;
+}
+
+.tile.broken img {
+  display: none;
+}
+
+.tile.broken::after {
+  content: "Failed to load";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: var(--text-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.tile:not(.broken) img:not([src]) {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ---- Footer ---- */
+footer {
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.status {
+  min-height: 1.4em;
+  margin: 0 0 10px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+
+* { box-sizing: border-box; }
+html,body { margin:0; height:100%; overflow:hidden; }
+body { font-family:"Inter","Segoe UI",system-ui,sans-serif; background:#131314; color:#e3e3e3; display:flex; flex-direction:column; }
+.bar { height:48px; flex:none; background:#202124; display:flex; align-items:center; gap:10px; padding:0 14px; }
+.dot { width:12px;height:12px;border-radius:50%;flex:none; }
+.urlpill { flex:1; max-width:640px; height:32px; border-radius:16px; background:#303134; color:#e8eaed; display:flex; align-items:center; gap:8px; padding:0 14px; font-size:13px; }
+.urlpill svg { flex:none; opacity:.75; }
+.winbtns { margin-left:auto; display:flex; gap:18px; color:#bdc1c6; font-size:13px; }
+.body { flex:1; display:flex; min-height:0; }
+.main { flex:1; min-width:0; display:flex; }
+.panel { width:380px; flex:none; display:flex; flex-direction:column; background:var(--bg); color:var(--text); border-left:1px solid var(--border); font-size:14px; line-height:1.45; }
+
+
+</style></head><body>
+<div class="bar">
+  <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+  <div class="urlpill"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span>gemini.google.com/library</span></div>
+  <div class="winbtns"><span>—</span><span>▢</span><span>✕</span></div>
+</div>
+<div class="body"><div class="main">
+<nav style="width:190px;flex:none;background:#1e1f20;padding:14px 10px;display:flex;flex-direction:column;gap:4px">
+  <div style="height:36px;border-radius:18px;background:#282a2c;display:flex;align-items:center;padding:0 14px;font-size:13.5px;color:#e3e3e3">＋ New chat</div>
+  <div style="height:36px;border-radius:18px;background:#004a77;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13.5px;color:#d3e3fd"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4 4h4v4H4zM4 10h4v4H4zM4 16h4v4H4zM10 4h4v4h-4zM10 10h4v4h-4zM10 16h4v4h-4zM16 4h4v4h-4zM16 10h4v4h-4zM16 16h4v4h-4z"/></svg>Library</div>
+  <div style="height:36px;border-radius:18px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13.5px;color:#c4c7c5"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>Images</div>
+  <div style="height:36px;border-radius:18px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13.5px;color:#c4c7c5"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>Scheduled</div>
+</nav>
+
+<section style="flex:1;padding:26px 30px;overflow:hidden">
+  <div style="font-size:26px;font-weight:600;color:#e3e3e3;margin-bottom:6px">Library</div>
+  <div style="font-size:17px;color:#c4c7c5;margin:18px 0 14px">Media</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px"><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph0.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph3.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph5.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph6.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph7.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph8.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph1.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph2.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div><div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1f20"><img src="../assets/ph4.jpg" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></div></div>
+</section></div>
+<aside class="panel">
+  <div class="top">
+    <div><h1>Images</h1><p class="sub">32 images · 6 selected</p></div>
+    <button class="icon-btn" type="button" title="Refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+  </div>
+  
+  <div class="toolbar">
+    <label class="check-all" title="Select or clear every image"><input type="checkbox" disabled checked>Select all</label>
+    <button class="btn btn-ghost" type="button">Load all</button>
+  </div>
+  <div class="grid"><div class="tile selected" role="checkbox" aria-checked="true"><img src="../assets/ph0.jpg" alt=""><span class="tick" aria-hidden="true"></span></div>
+<div class="tile selected" role="checkbox" aria-checked="true"><img src="../assets/ph3.jpg" alt=""><span class="tick" aria-hidden="true"></span></div>
+<div class="tile selected" role="checkbox" aria-checked="true"><img src="../assets/ph5.jpg" alt=""><span class="tick" aria-hidden="true"></span></div>
+<div class="tile selected" role="checkbox" aria-checked="true"><img src="../assets/ph7.jpg" alt=""><span class="tick" aria-hidden="true"></span></div>
+<div class="tile selected" role="checkbox" aria-checked="true"><img src="../assets/ph8.jpg" alt=""><span class="tick" aria-hidden="true"></span></div>
+<div class="tile selected" role="checkbox" aria-checked="true"><img src="../assets/ph2.jpg" alt=""><span class="tick" aria-hidden="true"></span></div></div>
+  <footer>
+    <p class="status"></p>
+    <button class="btn btn-primary btn-block" type="button">Download 6 images</button>
+  </footer>
+</aside>
+<script>document.querySelectorAll('input[data-ind]').forEach(e=>e.indeterminate=true)</script>
+</div>
+</body></html>

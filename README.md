@@ -12,7 +12,7 @@
   No right-clicking every picture one by one. No account. Nothing leaves your browser.
 </p>
 <p align="center">
-  Chrome extension (Manifest V3) · 10 languages · Requires Chrome 116+
+  Chrome & Firefox extension (Manifest V3) · 10 languages · Requires Chrome 116+ / Firefox 142+
 </p>
 
 ## Screenshots
@@ -33,6 +33,7 @@
 - **Load all** — scrolls the page for you to find every image, including older ones in long chats and large Libraries.
 - **Full-size files** — Library images download as the original file (`=s0`); chat images are saved full-size as PNG.
 - **Hold to copy** — hold a thumbnail for half a second to copy the full-size image to your clipboard.
+- **Image cleaner** — optional: strip metadata, remove the Gemini sparkle logo, or degrade invisible watermarks (SynthID-style) before saving. Choose Off, Metadata only, Light, Medium, or Strong degradation.
 - **10 languages** — English, Tiếng Việt, Español, Français, Deutsch, Português (Brasil), Bahasa Indonesia, 日本語， 한국어， 中文（简体）. The UI follows your Chrome language.
 - **Private by design** — runs only on `gemini.google.com`, downloads only from Google's `lh3` image hosts, collects nothing. See [PRIVACY.md](PRIVACY.md).
 
@@ -45,6 +46,11 @@
 5. If a Gemini page was already open before installing, reload it.
 
 Then open [Gemini](https://gemini.google.com/app), sign in, and click the extension icon to open the Side Panel.
+
+Firefox: install from the Firefox Add-ons listing, or load the Firefox build
+(`npm run package:firefox`, then `about:debugging` → This Firefox → Load
+Temporary Add-on → pick `dist-firefox/src/manifest.json`). The panel opens
+from the extension's button in the left sidebar toolbar.
 
 ## How to use
 
@@ -80,12 +86,14 @@ Security: the background script only accepts messages from this extension itself
 | `background.js` | Downloads files with `chrome.downloads` (up to 3 at a time) and fetches thumbnails for the Side Panel |
 | `utils.js` | Shared helpers: URL checks, full-size URL conversion, file naming |
 | `content.js` | Reads the image list on the Gemini page and exports chat images (draws nothing on the page) |
-| `sidepanel.html` / `.css` / `.js` | Selection and download UI |
+| `cleaner.js` | Image provenance cleaner: metadata strip, logo detection & inpaint, watermark degradation presets (mild / medium / strong) |
+| `sidepanel.html` / `.css` / `.js` | Selection, download, and cleaner UI |
 | `_locales/` | UI strings for 10 languages |
 | `icons/` | Extension icons (16, 32, 48, 128 px) |
 | `images/` | README demo screenshots |
 | `test/` | Unit tests (`npm test`) |
-| `scripts/package.ps1` | Builds the distributable zip |
+| `scripts/package.ps1` | Builds the Chrome zip (`dist/`) |
+| `scripts/package-firefox.ps1` | Builds the Firefox zip (`dist-firefox/`) from `manifest.json` |
 | `PRIVACY.md` | Privacy policy |
 
 ## Development
@@ -93,6 +101,8 @@ Security: the background script only accepts messages from this extension itself
 ```
 npm test            # run unit tests (node --test)
 npm run package     # build dist/gemini-image-downloader-<version>.zip (Windows PowerShell)
+npm run package:firefox  # build dist-firefox/gemini-image-downloader-<version>.zip
+npm run lint:firefox     # web-ext lint the Firefox build (dist-firefox/src)
 ```
 
 ## Limitations

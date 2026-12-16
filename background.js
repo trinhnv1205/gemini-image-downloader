@@ -17,7 +17,10 @@ if (chrome.sidePanel && chrome.sidePanel.setPanelBehavior) {
 }
 
 const MAX_CONCURRENT = 3;
-const ITEM_TIMEOUT_MS = 60000;
+// Keep below the ~30s idle lifetime of the Chrome service worker / Firefox
+// event page: past this we count the item as started instead of risking the
+// page unloading mid-batch and the panel hanging forever.
+const ITEM_TIMEOUT_MS = 25000;
 
 function isTrustedSender(sender) {
   return Boolean(sender) && sender.id === chrome.runtime.id;

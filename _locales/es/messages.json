@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "Error al descargar: $1"
+  },
+  "cleanHint": {
+    "message": "Elimina metadatos y opcionalmente elimina el logo de la esquina o degrada los píxeles antes de guardar"
+  },
+  "cleanRemoveLogo": {
+    "message": "Eliminar logo"
+  },
+  "cleanLabel": {
+    "message": "Limpiar"
+  },
+  "cleanOff": {
+    "message": "Desactivado"
+  },
+  "cleanMetadata": {
+    "message": "Solo metadatos"
+  },
+  "cleanMild": {
+    "message": "Ligero"
+  },
+  "cleanMedium": {
+    "message": "Medio"
+  },
+  "cleanStrong": {
+    "message": "Fuerte"
   }
 }

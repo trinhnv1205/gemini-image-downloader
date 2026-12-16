@@ -38,11 +38,16 @@
   <main id="grid" class="grid" data-i18n-aria-label="gridLabel" aria-label="Images on this page"></main>
 
   <footer>
+    <label class="clean-toggle" data-i18n-title="cleanHint" title="Remove metadata and corner logo before saving">
+      <input id="removeLogo" type="checkbox">
+      <span data-i18n="cleanRemoveLogo">Remove logo</span>
+    </label>
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <button id="download" class="btn btn-primary btn-block" type="button" data-i18n="selectToDownload" disabled>Select images to download</button>
   </footer>
 
   <script src="utils.js"></script>
+  <script src="cleaner.js"></script>
   <script src="sidepanel.js"></script>
 </body>
 </html>

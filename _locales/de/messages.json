@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "Download fehlgeschlagen: $1"
+  },
+  "cleanHint": {
+    "message": "Entfernt Metadaten und optional das Logo in der Ecke oder verschlechtert die Pixel vor dem Speichern"
+  },
+  "cleanRemoveLogo": {
+    "message": "Logo entfernen"
+  },
+  "cleanLabel": {
+    "message": "Reinigen"
+  },
+  "cleanOff": {
+    "message": "Aus"
+  },
+  "cleanMetadata": {
+    "message": "Nur Metadaten"
+  },
+  "cleanMild": {
+    "message": "Leicht"
+  },
+  "cleanMedium": {
+    "message": "Mittel"
+  },
+  "cleanStrong": {
+    "message": "Stark"
   }
 }

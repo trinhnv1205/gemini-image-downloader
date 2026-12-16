@@ -1,6 +1,6 @@
 {
   "name": "gemini-image-downloader",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "description": "Chrome extension: select and download images from Gemini chats and the Library via the Side Panel.",
   "scripts": {

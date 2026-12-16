@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "下载失败：$1"
+  },
+  "cleanHint": {
+    "message": "移除元数据，并可选择移除角落标志或在保存前降低像素质量"
+  },
+  "cleanRemoveLogo": {
+    "message": "移除标志"
+  },
+  "cleanLabel": {
+    "message": "清理"
+  },
+  "cleanOff": {
+    "message": "关闭"
+  },
+  "cleanMetadata": {
+    "message": "仅限元数据"
+  },
+  "cleanMild": {
+    "message": "轻度"
+  },
+  "cleanMedium": {
+    "message": "中度"
+  },
+  "cleanStrong": {
+    "message": "强度"
   }
 }

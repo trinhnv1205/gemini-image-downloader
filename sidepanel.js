@@ -60,6 +60,7 @@
     cancelScan: document.getElementById('cancelScan'),
     grid: document.getElementById('grid'),
     status: document.getElementById('status'),
+    removeLogo: document.getElementById('removeLogo'),
     download: document.getElementById('download')
   };
 
@@ -80,6 +81,39 @@
   let activeThumbs = 0;
 
   const busy = () => mode !== null;
+
+  // ---- Cleaning options (persisted in the extension page's localStorage) ----
+  const CLEAN_KEY = 'gidCleanSettings';
+
+  function cleanOptions() {
+    // Check if removeLogo is enabled
+    if (!el.removeLogo.checked) {
+      return { removeLogo: false, strength: 'off' };
+    }
+
+    // When removeLogo is checked, use optimized corner detection (no hang)
+    return {
+      removeLogo: true,
+      strength: 'metadata'
+    };
+  }
+
+  function saveCleanOptions() {
+    try {
+      localStorage.setItem(CLEAN_KEY, JSON.stringify({ removeLogo: el.removeLogo.checked }));
+    } catch (e) {
+      // storage unavailable; settings just do not persist
+    }
+  }
+
+  function loadCleanOptions() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CLEAN_KEY) || 'null');
+      el.removeLogo.checked = Boolean(saved && saved.removeLogo);
+    } catch (e) {
+      // ignore malformed settings
+    }
+  }
 
   function setStatus(text, kind) {
     el.status.textContent = text;
@@ -115,6 +149,9 @@
     el.refresh.disabled = busy();
     el.scan.disabled = busy() || !onGemini;
     el.progress.hidden = mode !== 'scan';
+
+    // Cleaning options are snapshotted when a download/copy starts
+    el.removeLogo.disabled = busy();
 
     // Download
     if (mode === 'download') {
@@ -183,19 +220,71 @@
     }
   }
 
-  // Full-size image as PNG bytes. Chat images come from the Gemini tab; Library images are fetched by the background.
-  async function fullImagePng(item) {
-    let dataUrl = null;
+  // Full-size image bytes as a data URL. Chat images come from the Gemini tab;
+  // Library images are fetched by the background (it has the host permission).
+  async function readFullDataUrl(item) {
     if (item.url.startsWith('blob:')) {
       if (listTabId === null) throw new Error('no tab');
       const got = await sendToTab(listTabId, 'FETCH_BLOBS', { urls: [item.url] });
-      dataUrl = got && got.files ? got.files[item.url] : null;
-    } else {
-      const res = await chrome.runtime.sendMessage({ type: 'THUMB', url: item.url });
-      dataUrl = res && res.ok ? res.dataUrl : null;
+      return got && got.files ? got.files[item.url] : null;
     }
+    const res = await chrome.runtime.sendMessage({ type: 'THUMB', url: item.url });
+    return res && res.ok ? res.dataUrl : null;
+  }
+
+  // Canvas with the given RGBA pixels.
+  function canvasFromPixels(data, w, h) {
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext('2d').putImageData(new ImageData(data, w, h), 0, 0);
+    return canvas;
+  }
+
+  // One JPEG encode/decode cycle (canvas has the codec; cleaner.js does not).
+  async function jpegRoundTrip(data, w, h, quality) {
+    const url = canvasFromPixels(data, w, h).toDataURL('image/jpeg', quality / 100);
+    const bitmap = await createImageBitmap(await (await fetch(url)).blob());
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    return { data: ctx.getImageData(0, 0, w, h).data, w, h };
+  }
+
+  // Decode, clean and re-encode to PNG. PNG output guarantees the metadata
+  // layers are gone; the optional logo/degradation layers work on the pixels.
+  async function cleanDataUrl(dataUrl, opts) {
+    const bitmap = await createImageBitmap(await (await fetch(dataUrl)).blob());
+    let w = bitmap.width;
+    let h = bitmap.height;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+
+    let data = GIDCleaner.compositeOnWhite(ctx.getImageData(0, 0, w, h).data, w, h);
+    if (opts.removeLogo) data = GIDCleaner.removeLogo(data, w, h).data;
+    if (opts.strength !== 'off' && opts.strength !== 'metadata') {
+      const out = await GIDCleaner.degrade(data, w, h, opts.strength, { seed: 42, jpeg: jpegRoundTrip });
+      data = out.data;
+      w = out.w;
+      h = out.h;
+    }
+    return canvasFromPixels(data, w, h).toDataURL('image/png');
+  }
+
+  // Read a full-size image, apply the chosen cleaning, and return PNG bytes
+  // (the clipboard accepts image/png).
+  async function fullImagePng(item) {
+    let dataUrl = await readFullDataUrl(item);
     if (!dataUrl) throw new Error('could not read image');
-    // Re-encode as PNG: the clipboard accepts image/png
+    const opts = cleanOptions();
+    if (GIDCleaner.cleaningActive(opts)) dataUrl = await cleanDataUrl(dataUrl, opts);
     const bitmap = await createImageBitmap(await (await fetch(dataUrl)).blob());
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.width;
@@ -224,7 +313,8 @@
   }
 
   async function copyImage(item) {
-    setStatus(msg('copying'));
+    const opts = cleanOptions();
+    setStatus(GIDCleaner.cleaningActive(opts) ? msg('cleaningProgress', ['1', '1']) : msg('copying'));
     try {
       if (typeof ClipboardItem === 'undefined') throw new Error('ClipboardItem unsupported');
       // Pass a promise, so the clipboard write keeps the press gesture active
@@ -454,12 +544,27 @@
         files = (got && got.files) || {};
       }
 
+      const opts = cleanOptions();
+      const cleaning = GIDCleaner.cleaningActive(opts);
       const date = new Date();
       const pending = [];
       let skipped = 0;
+      let cleaned = 0;
       for (const x of chosen) {
-        const data = x.url.startsWith('blob:') ? files[x.url] : x.url;
+        let data = x.url.startsWith('blob:') ? files[x.url] : x.url;
         if (!data) { skipped++; continue; }
+        if (cleaning) {
+          try {
+            const dataUrl = data.startsWith('data:') ? data : await readFullDataUrl(x);
+            if (!dataUrl) { skipped++; continue; }
+            cleaned++;
+            setStatus(msg('cleaningProgress', [String(cleaned), String(chosen.length)]));
+            data = await cleanDataUrl(dataUrl, opts);
+          } catch (e) {
+            skipped++;
+            continue;
+          }
+        }
         pending.push(data);
       }
       const items = pending.map((data, i) => {
@@ -509,6 +614,7 @@
     }
     syncTiles();
   });
+  el.removeLogo.addEventListener('change', saveCleanOptions);
 
   // Progress messages from the content script
   chrome.runtime.onMessage.addListener((message, sender) => {
@@ -525,6 +631,7 @@
     if (info.status === 'complete' && tab.active) readPage();
   });
 
+  loadCleanOptions();
   applyI18n();
   updateUI();
   readPage();

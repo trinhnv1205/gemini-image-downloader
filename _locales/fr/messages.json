@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "Échec du téléchargement : $1"
+  },
+  "cleanHint": {
+    "message": "Supprime les métadonnées et optionnellement supprime le logo de coin ou dégradez les pixels avant d'enregistrer"
+  },
+  "cleanRemoveLogo": {
+    "message": "Supprimer le logo"
+  },
+  "cleanLabel": {
+    "message": "Nettoyer"
+  },
+  "cleanOff": {
+    "message": "Désactivé"
+  },
+  "cleanMetadata": {
+    "message": "Métadonnées uniquement"
+  },
+  "cleanMild": {
+    "message": "Léger"
+  },
+  "cleanMedium": {
+    "message": "Moyen"
+  },
+  "cleanStrong": {
+    "message": "Puissant"
   }
 }

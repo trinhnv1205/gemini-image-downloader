@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "Tải xuống thất bại: $1"
+  },
+  "cleanHint": {
+    "message": "Xóa siêu dữ liệu và tùy chọn loại bỏ logo góc hoặc suy giảm pixel trước khi lưu"
+  },
+  "cleanRemoveLogo": {
+    "message": "Xóa logo"
+  },
+  "cleanLabel": {
+    "message": "Làm sạch"
+  },
+  "cleanOff": {
+    "message": "Tắt"
+  },
+  "cleanMetadata": {
+    "message": "Chỉ siêu dữ liệu"
+  },
+  "cleanMild": {
+    "message": "Nhẹ"
+  },
+  "cleanMedium": {
+    "message": "Trung bình"
+  },
+  "cleanStrong": {
+    "message": "Mạnh"
   }
 }

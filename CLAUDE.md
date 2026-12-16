@@ -1,14 +1,39 @@
 # Notes for AI assistants
 
-## Current state (2026-12-08)
+## Current state (2026-12-16)
 
-- Version **1.6.0** is the localized build. The Chrome Web Store draft holds 1.6.0.
-- Store status: **Pending review**. The listing and package are locked until the review ends.
+- Version **1.7.0** adds image provenance cleaning. 
+- Chrome Web Store: 1.6.0 submitted, status **Pending review**. The listing and package are locked.
   If you need to change them, the review must be cancelled first (dashboard > "View more menu options" > "Cancel review").
 - Store item ID: `opgjekglhohofjeabpbhaoomkikbkjan`. The publisher account is `trinhnv`.
-- The 1.6.0 zip is at `dist/gemini-image-downloader-1.6.0.zip`, built with `npm run package`.
+- The 1.7.0 zip will be at `dist/gemini-image-downloader-1.7.0.zip`, built with `npm run package`.
+- **Firefox (AMO): 1.6.0 submitted 2026-12-16, status Awaiting Review.** Listing slug
+  `gemini-image-downloader`
+  (https://addons.mozilla.org/en-US/firefox/addon/gemini-image-downloader/),
+  categories Download Management + Photos, Music & Videos.
+  Gecko id `gemini-image-downloader@trinhnv` is **permanent** — never change it.
+  The Firefox manifest is generated at build time from `manifest.json` by
+  `scripts/package-firefox.ps1` (`npm run package:firefox` →
+  `dist-firefox/gemini-image-downloader-<version>.zip` + staging in
+  `dist-firefox/src/`). Lint it with `npm run lint:firefox` (expect 0 errors;
+  the 2 `sidePanel` warnings are the guarded Chrome-only branch in
+  `background.js`). Future Firefox uploads can go through the sibling
+  `store-publisher` project (`--target firefox --only gemini-image-downloader`)
+  once AMO API keys are in its `.env`.
 - This folder is **not a git repository**. The changes are not committed, merged or pushed.
   Do not commit or push unless the user asks for it in this session.
+
+## What changed in 1.7.0
+
+1. **Image cleaner UI.** The sidepanel footer now has controls for `cleaner.js`:
+   - `removeLogo` checkbox: remove the Gemini sparkle in the bottom-right corner.
+   - `cleanStrength` dropdown: preset watermark degradation levels (Off, Metadata only, Light, Medium, Strong).
+   These integrate with the existing download flow: when selected, images are cleaned as they're saved.
+2. **Localization.** Added 8 new message keys to all 10 locale files:
+   `cleanHint`, `cleanRemoveLogo`, `cleanLabel`, `cleanOff`, `cleanMetadata`, `cleanMild`, `cleanMedium`, `cleanStrong`.
+3. **Tests.** `test/cleaner.test.js` tests the core image transformation functions in `cleaner.js`:
+   pixel compositing, resampling, filtering, and noise degradation.
+   Run `npm test` (now 44 tests total).
 
 ## What changed in 1.6.0
 

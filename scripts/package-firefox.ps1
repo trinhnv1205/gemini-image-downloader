@@ -11,9 +11,9 @@
 #   loads first; background.js guards its importScripts call)
 # - sidebar_action instead of side_panel + action button. Firefox has no
 #   chrome.sidePanel API, so the sidebar button is the toolbar entry point.
-# - permissions: only "downloads" (sidePanel/scripting/clipboardWrite are
-#   Chrome-only names; the Gemini host permissions already allow
-#   scripting.executeScript on Gemini tabs)
+# - permissions: "downloads" + "scripting" (sidePanel/clipboardWrite are
+#   Chrome-only names and are invalid on Firefox; scripting covers the
+#   re-injection fallback in sidepanel.js together with the host permissions)
 # - browser_specific_settings.gecko.id is PERMANENT. Changing it orphans the
 #   install base. It must match the add-on id on AMO.
 # - data_collection_permissions "none": this build must stay free of
@@ -53,7 +53,7 @@ $m = Get-Content (Join-Path $root 'manifest.json') -Raw -Encoding UTF8 | Convert
 $m.PSObject.Properties.Remove('minimum_chrome_version')
 $m.PSObject.Properties.Remove('side_panel')
 $m.PSObject.Properties.Remove('action')
-$m.permissions = @('downloads')
+$m.permissions = @('downloads', 'scripting')
 $m.background = [PSCustomObject]@{ scripts = @('utils.js', 'background.js') }
 
 $icons = [PSCustomObject]@{

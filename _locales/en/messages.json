@@ -130,5 +130,29 @@
   },
   "downloadFailedWith": {
     "message": "Download failed: $1"
+  },
+  "cleanHint": {
+    "message": "Strip metadata and optionally remove the corner logo or degrade the pixels before saving"
+  },
+  "cleanRemoveLogo": {
+    "message": "Remove logo"
+  },
+  "cleanLabel": {
+    "message": "Clean"
+  },
+  "cleanOff": {
+    "message": "Off"
+  },
+  "cleanMetadata": {
+    "message": "Metadata only"
+  },
+  "cleanMild": {
+    "message": "Light"
+  },
+  "cleanMedium": {
+    "message": "Medium"
+  },
+  "cleanStrong": {
+    "message": "Strong"
   }
 }

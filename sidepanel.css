@@ -363,6 +363,66 @@ footer {
   background: var(--bg);
 }
 
+/* ---- Clean options ---- */
+.clean-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.clean-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.clean-toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.clean-strength {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.clean-strength select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.clean-toggle input:disabled,
+.clean-strength select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.clean-strength select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
 .status {
   min-height: 1.4em;
   margin: 0 0 10px;
