@@ -207,14 +207,36 @@
     });
   }
 
+  // Fallback copy for browsers without ClipboardItem image writes (older Firefox):
+  // answer the copy event with the PNG bytes.
+  async function copyImageLegacy(item) {
+    const blob = await fullImagePng(item);
+    const onCopy = (e) => {
+      e.preventDefault();
+      e.clipboardData.setData('image/png', blob);
+    };
+    document.addEventListener('copy', onCopy);
+    try {
+      if (!document.execCommand('copy')) throw new Error('copy rejected');
+    } finally {
+      document.removeEventListener('copy', onCopy);
+    }
+  }
+
   async function copyImage(item) {
     setStatus(msg('copying'));
     try {
+      if (typeof ClipboardItem === 'undefined') throw new Error('ClipboardItem unsupported');
       // Pass a promise, so the clipboard write keeps the press gesture active
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': fullImagePng(item) })]);
       setStatus(msg('copied'), 'ok');
     } catch (e) {
-      setStatus(msg('copyFailed'), 'error');
+      try {
+        await copyImageLegacy(item);
+        setStatus(msg('copied'), 'ok');
+      } catch (e2) {
+        setStatus(msg('copyFailed'), 'error');
+      }
     }
   }
 

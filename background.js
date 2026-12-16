@@ -3,12 +3,18 @@
 // - Fetches thumbnails (using the extension's host permissions) and returns data URLs to the Side Panel.
 // Only accepts messages from this extension and only fetches Gemini image URLs.
 
-importScripts('utils.js');
+// Chrome service worker: load utils here. Firefox event page: utils.js is
+// already loaded via background.scripts in the Firefox manifest, and
+// importScripts does not exist in a page context.
+if (typeof importScripts === 'function') importScripts('utils.js');
 
-// Clicking the extension icon opens the Side Panel.
-chrome.sidePanel
-  .setPanelBehavior({ openPanelOnActionClick: true })
-  .catch((err) => console.error('setPanelBehavior failed', err));
+// Clicking the extension icon opens the Side Panel (Chrome only; Firefox
+// opens the sidebar from the sidebar_action button instead).
+if (chrome.sidePanel && chrome.sidePanel.setPanelBehavior) {
+  chrome.sidePanel
+    .setPanelBehavior({ openPanelOnActionClick: true })
+    .catch((err) => console.error('setPanelBehavior failed', err));
+}
 
 const MAX_CONCURRENT = 3;
 const ITEM_TIMEOUT_MS = 60000;

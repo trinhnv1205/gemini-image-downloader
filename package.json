@@ -5,7 +5,9 @@
   "description": "Chrome extension: select and download images from Gemini chats and the Library via the Side Panel.",
   "scripts": {
     "test": "node --test test/",
-    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1",
+    "package:firefox": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-firefox.ps1",
+    "lint:firefox": "npx --yes web-ext lint --source-dir dist-firefox/src"
   },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }
