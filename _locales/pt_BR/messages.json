@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "Falha no download: $1"
   },
-  "cleanHint": {
-    "message": "Remove metadados e opcionalmente remove o logo do canto ou degrada os pixels antes de salvar"
+  "moreTitle": {
+    "message": "Mais coisas grátis que criamos"
   },
-  "cleanRemoveLogo": {
-    "message": "Remover logo"
+  "promoCat": {
+    "message": "Um gatinho 3D que mora no seu navegador"
   },
-  "cleanLabel": {
-    "message": "Limpar"
+  "promoFarm": {
+    "message": "Jogo de fazenda em giz de cera, direto no navegador"
   },
-  "cleanOff": {
-    "message": "Desativado"
+  "promoPencil": {
+    "message": "Batalhas de estratégia desenhadas à mão, direto no navegador"
   },
-  "cleanMetadata": {
-    "message": "Apenas metadados"
-  },
-  "cleanMild": {
-    "message": "Leve"
-  },
-  "cleanMedium": {
-    "message": "Médio"
-  },
-  "cleanStrong": {
-    "message": "Forte"
+  "imageFailed": {
+    "message": "Falha ao carregar"
   }
 }

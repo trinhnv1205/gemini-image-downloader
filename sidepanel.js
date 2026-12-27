@@ -6,6 +6,7 @@
   const GEMINI_HOME = 'https://gemini.google.com/app';
   const GEMINI_PREFIX = 'https://gemini.google.com/';
   const THUMB_CONCURRENCY = 4;
+  const DOWNLOAD_CONCURRENCY = 3;
   const HOLD_MS = 500;
 
   // ---- Localization ----
@@ -60,7 +61,6 @@
     cancelScan: document.getElementById('cancelScan'),
     grid: document.getElementById('grid'),
     status: document.getElementById('status'),
-    removeLogo: document.getElementById('removeLogo'),
     download: document.getElementById('download')
   };
 
@@ -81,39 +81,6 @@
   let activeThumbs = 0;
 
   const busy = () => mode !== null;
-
-  // ---- Cleaning options (persisted in the extension page's localStorage) ----
-  const CLEAN_KEY = 'gidCleanSettings';
-
-  function cleanOptions() {
-    // Check if removeLogo is enabled
-    if (!el.removeLogo.checked) {
-      return { removeLogo: false, strength: 'off' };
-    }
-
-    // When removeLogo is checked, use optimized corner detection (no hang)
-    return {
-      removeLogo: true,
-      strength: 'metadata'
-    };
-  }
-
-  function saveCleanOptions() {
-    try {
-      localStorage.setItem(CLEAN_KEY, JSON.stringify({ removeLogo: el.removeLogo.checked }));
-    } catch (e) {
-      // storage unavailable; settings just do not persist
-    }
-  }
-
-  function loadCleanOptions() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(CLEAN_KEY) || 'null');
-      el.removeLogo.checked = Boolean(saved && saved.removeLogo);
-    } catch (e) {
-      // ignore malformed settings
-    }
-  }
 
   function setStatus(text, kind) {
     el.status.textContent = text;
@@ -149,9 +116,6 @@
     el.refresh.disabled = busy();
     el.scan.disabled = busy() || !onGemini;
     el.progress.hidden = mode !== 'scan';
-
-    // Cleaning options are snapshotted when a download/copy starts
-    el.removeLogo.disabled = busy();
 
     // Download
     if (mode === 'download') {
@@ -220,71 +184,19 @@
     }
   }
 
-  // Full-size image bytes as a data URL. Chat images come from the Gemini tab;
-  // Library images are fetched by the background (it has the host permission).
-  async function readFullDataUrl(item) {
+  // Full-size image as PNG bytes. Chat images come from the Gemini tab; Library images are fetched by the background.
+  async function fullImagePng(item) {
+    let dataUrl = null;
     if (item.url.startsWith('blob:')) {
       if (listTabId === null) throw new Error('no tab');
       const got = await sendToTab(listTabId, 'FETCH_BLOBS', { urls: [item.url] });
-      return got && got.files ? got.files[item.url] : null;
+      dataUrl = got && got.files ? got.files[item.url] : null;
+    } else {
+      const res = await chrome.runtime.sendMessage({ type: 'THUMB', url: item.url });
+      dataUrl = res && res.ok ? res.dataUrl : null;
     }
-    const res = await chrome.runtime.sendMessage({ type: 'THUMB', url: item.url });
-    return res && res.ok ? res.dataUrl : null;
-  }
-
-  // Canvas with the given RGBA pixels.
-  function canvasFromPixels(data, w, h) {
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    canvas.getContext('2d').putImageData(new ImageData(data, w, h), 0, 0);
-    return canvas;
-  }
-
-  // One JPEG encode/decode cycle (canvas has the codec; cleaner.js does not).
-  async function jpegRoundTrip(data, w, h, quality) {
-    const url = canvasFromPixels(data, w, h).toDataURL('image/jpeg', quality / 100);
-    const bitmap = await createImageBitmap(await (await fetch(url)).blob());
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(bitmap, 0, 0);
-    bitmap.close();
-    return { data: ctx.getImageData(0, 0, w, h).data, w, h };
-  }
-
-  // Decode, clean and re-encode to PNG. PNG output guarantees the metadata
-  // layers are gone; the optional logo/degradation layers work on the pixels.
-  async function cleanDataUrl(dataUrl, opts) {
-    const bitmap = await createImageBitmap(await (await fetch(dataUrl)).blob());
-    let w = bitmap.width;
-    let h = bitmap.height;
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(bitmap, 0, 0);
-    bitmap.close();
-
-    let data = GIDCleaner.compositeOnWhite(ctx.getImageData(0, 0, w, h).data, w, h);
-    if (opts.removeLogo) data = GIDCleaner.removeLogo(data, w, h).data;
-    if (opts.strength !== 'off' && opts.strength !== 'metadata') {
-      const out = await GIDCleaner.degrade(data, w, h, opts.strength, { seed: 42, jpeg: jpegRoundTrip });
-      data = out.data;
-      w = out.w;
-      h = out.h;
-    }
-    return canvasFromPixels(data, w, h).toDataURL('image/png');
-  }
-
-  // Read a full-size image, apply the chosen cleaning, and return PNG bytes
-  // (the clipboard accepts image/png).
-  async function fullImagePng(item) {
-    let dataUrl = await readFullDataUrl(item);
     if (!dataUrl) throw new Error('could not read image');
-    const opts = cleanOptions();
-    if (GIDCleaner.cleaningActive(opts)) dataUrl = await cleanDataUrl(dataUrl, opts);
+    // Re-encode as PNG: the clipboard accepts image/png
     const bitmap = await createImageBitmap(await (await fetch(dataUrl)).blob());
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.width;
@@ -313,8 +225,7 @@
   }
 
   async function copyImage(item) {
-    const opts = cleanOptions();
-    setStatus(GIDCleaner.cleaningActive(opts) ? msg('cleaningProgress', ['1', '1']) : msg('copying'));
+    setStatus(msg('copying'));
     try {
       if (typeof ClipboardItem === 'undefined') throw new Error('ClipboardItem unsupported');
       // Pass a promise, so the clipboard write keeps the press gesture active
@@ -364,6 +275,8 @@
       tile.setAttribute('role', 'checkbox');
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('aria-label', GEMINI_ITEM_LABEL(idx + 1));
+
+      tile.dataset.broken = msg('imageFailed');
 
       const img = document.createElement('img');
       img.alt = '';
@@ -534,52 +447,46 @@
     try {
       // Keep the display order when numbering files
       const chosen = images.filter((x) => selected.has(x.url));
-      const blobUrls = chosen.map((x) => x.url).filter((u) => u.startsWith('blob:'));
-
-      // Chat images must be read from the Gemini tab first
-      let files = {};
-      if (blobUrls.length) {
-        if (listTabId === null) throw new Error('reload the Gemini tab and try again');
-        const got = await sendToTab(listTabId, 'FETCH_BLOBS', { urls: blobUrls });
-        files = (got && got.files) || {};
+      if (listTabId === null && chosen.some((x) => x.url.startsWith('blob:'))) {
+        throw new Error('reload the Gemini tab and try again');
       }
 
-      const opts = cleanOptions();
-      const cleaning = GIDCleaner.cleaningActive(opts);
+      // One image at a time per worker: a chat image is a PNG of several MB, and Chrome refuses
+      // messages over 64 MB, so sending the whole batch at once used to fail.
       const date = new Date();
-      const pending = [];
-      let skipped = 0;
-      let cleaned = 0;
-      for (const x of chosen) {
-        let data = x.url.startsWith('blob:') ? files[x.url] : x.url;
-        if (!data) { skipped++; continue; }
-        if (cleaning) {
-          try {
-            const dataUrl = data.startsWith('data:') ? data : await readFullDataUrl(x);
-            if (!dataUrl) { skipped++; continue; }
-            cleaned++;
-            setStatus(msg('cleaningProgress', [String(cleaned), String(chosen.length)]));
-            data = await cleanDataUrl(dataUrl, opts);
-          } catch (e) {
-            skipped++;
-            continue;
-          }
+      const res = { ok: true, started: 0, failed: 0 };
+      let next = 0;
+      let finished = 0;
+      const saveOne = async (item, i) => {
+        let url = item.url;
+        if (url.startsWith('blob:')) {
+          const got = await sendToTab(listTabId, 'FETCH_BLOBS', { urls: [url] });
+          url = got && got.files ? got.files[item.url] : null;
+          if (!url) return false;
         }
-        pending.push(data);
-      }
-      const items = pending.map((data, i) => {
-        const isData = data.startsWith('data:');
-        const ext = isData ? GIDUtils.extFromDataUrl(data) : 'png';
-        const url = isData ? data : GIDUtils.toFullUrl(data);
-        return { url, filename: GIDUtils.makeFilename(i, date, ext) };
-      });
+        const isData = url.startsWith('data:');
+        const filename = GIDUtils.makeFilename(i, date, isData ? GIDUtils.extFromDataUrl(url) : 'png');
+        const r = await chrome.runtime.sendMessage({
+          type: 'DOWNLOAD',
+          items: [{ url: isData ? url : GIDUtils.toFullUrl(url), filename }]
+        });
+        return Boolean(r && r.ok && r.started === 1);
+      };
+      const worker = async () => {
+        while (next < chosen.length) {
+          const i = next++;
+          const ok = await saveOne(chosen[i], i).catch(() => false);
+          if (ok) res.started++;
+          else res.failed++;
+          finished++;
+          el.download.textContent = `${msg('downloading')} ${finished}/${chosen.length}`;
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(DOWNLOAD_CONCURRENCY, chosen.length) }, worker));
 
-      const res = items.length
-        ? await chrome.runtime.sendMessage({ type: 'DOWNLOAD', items })
-        : { ok: true, started: 0, failed: 0 };
-      if (res && res.ok) {
+      if (res.started > 0) {
         const where = msg('savedTo');
-        const failed = (res.failed || 0) + skipped;
+        const failed = res.failed;
         if (failed) {
           setStatus(msg('savedPartial', [where, String(res.started), String(failed)]), 'error');
         } else {
@@ -589,7 +496,7 @@
         selected.clear();
         syncTiles();
       } else {
-        setStatus(res && res.error ? msg('downloadFailedWith', [res.error]) : msg('downloadFailed'), 'error');
+        setStatus(msg('downloadFailed'), 'error');
       }
     } catch (e) {
       setStatus(msg('downloadFailedWith', [e.message]), 'error');
@@ -614,7 +521,6 @@
     }
     syncTiles();
   });
-  el.removeLogo.addEventListener('change', saveCleanOptions);
 
   // Progress messages from the content script
   chrome.runtime.onMessage.addListener((message, sender) => {
@@ -631,7 +537,6 @@
     if (info.status === 'complete' && tab.active) readPage();
   });
 
-  loadCleanOptions();
   applyI18n();
   updateUI();
   readPage();

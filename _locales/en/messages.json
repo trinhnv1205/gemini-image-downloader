@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "Download failed: $1"
   },
-  "cleanHint": {
-    "message": "Strip metadata and optionally remove the corner logo or degrade the pixels before saving"
+  "moreTitle": {
+    "message": "More free things we made"
   },
-  "cleanRemoveLogo": {
-    "message": "Remove logo"
+  "promoCat": {
+    "message": "A tiny 3D cat that lives in your browser"
   },
-  "cleanLabel": {
-    "message": "Clean"
+  "promoFarm": {
+    "message": "Cozy crayon farm game, plays in your browser"
   },
-  "cleanOff": {
-    "message": "Off"
+  "promoPencil": {
+    "message": "Hand-drawn strategy battles, plays in your browser"
   },
-  "cleanMetadata": {
-    "message": "Metadata only"
-  },
-  "cleanMild": {
-    "message": "Light"
-  },
-  "cleanMedium": {
-    "message": "Medium"
-  },
-  "cleanStrong": {
-    "message": "Strong"
+  "imageFailed": {
+    "message": "Failed to load"
   }
 }

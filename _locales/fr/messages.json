@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "Échec du téléchargement : $1"
   },
-  "cleanHint": {
-    "message": "Supprime les métadonnées et optionnellement supprime le logo de coin ou dégradez les pixels avant d'enregistrer"
+  "moreTitle": {
+    "message": "Nos autres créations gratuites"
   },
-  "cleanRemoveLogo": {
-    "message": "Supprimer le logo"
+  "promoCat": {
+    "message": "Un petit chat 3D qui vit dans votre navigateur"
   },
-  "cleanLabel": {
-    "message": "Nettoyer"
+  "promoFarm": {
+    "message": "Un jeu de ferme dessiné au crayon, dans votre navigateur"
   },
-  "cleanOff": {
-    "message": "Désactivé"
+  "promoPencil": {
+    "message": "Des batailles de stratégie dessinées à la main, dans votre navigateur"
   },
-  "cleanMetadata": {
-    "message": "Métadonnées uniquement"
-  },
-  "cleanMild": {
-    "message": "Léger"
-  },
-  "cleanMedium": {
-    "message": "Moyen"
-  },
-  "cleanStrong": {
-    "message": "Puissant"
+  "imageFailed": {
+    "message": "Échec du chargement"
   }
 }

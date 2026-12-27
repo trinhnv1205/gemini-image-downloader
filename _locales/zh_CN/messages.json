@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "下载失败：$1"
   },
-  "cleanHint": {
-    "message": "移除元数据，并可选择移除角落标志或在保存前降低像素质量"
+  "moreTitle": {
+    "message": "我们的其他免费作品"
   },
-  "cleanRemoveLogo": {
-    "message": "移除标志"
+  "promoCat": {
+    "message": "住在浏览器里的 3D 小猫"
   },
-  "cleanLabel": {
-    "message": "清理"
+  "promoFarm": {
+    "message": "蜡笔画风的温馨农场游戏，浏览器即玩"
   },
-  "cleanOff": {
-    "message": "关闭"
+  "promoPencil": {
+    "message": "手绘风格的策略战斗，浏览器即玩"
   },
-  "cleanMetadata": {
-    "message": "仅限元数据"
-  },
-  "cleanMild": {
-    "message": "轻度"
-  },
-  "cleanMedium": {
-    "message": "中度"
-  },
-  "cleanStrong": {
-    "message": "强度"
+  "imageFailed": {
+    "message": "加载失败"
   }
 }

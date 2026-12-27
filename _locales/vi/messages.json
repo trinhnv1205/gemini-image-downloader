@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "Tải xuống thất bại: $1"
   },
-  "cleanHint": {
-    "message": "Xóa siêu dữ liệu và tùy chọn loại bỏ logo góc hoặc suy giảm pixel trước khi lưu"
+  "moreTitle": {
+    "message": "Các sản phẩm miễn phí khác của chúng tôi"
   },
-  "cleanRemoveLogo": {
-    "message": "Xóa logo"
+  "promoCat": {
+    "message": "Chú mèo 3D tí hon sống trong trình duyệt"
   },
-  "cleanLabel": {
-    "message": "Làm sạch"
+  "promoFarm": {
+    "message": "Game nông trại vẽ sáp màu, chơi ngay trên trình duyệt"
   },
-  "cleanOff": {
-    "message": "Tắt"
+  "promoPencil": {
+    "message": "Game chiến thuật vẽ tay, chơi ngay trên trình duyệt"
   },
-  "cleanMetadata": {
-    "message": "Chỉ siêu dữ liệu"
-  },
-  "cleanMild": {
-    "message": "Nhẹ"
-  },
-  "cleanMedium": {
-    "message": "Trung bình"
-  },
-  "cleanStrong": {
-    "message": "Mạnh"
+  "imageFailed": {
+    "message": "Không tải được"
   }
 }

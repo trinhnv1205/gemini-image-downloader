@@ -33,7 +33,6 @@
 - **Load all** — scrolls the page for you to find every image, including older ones in long chats and large Libraries.
 - **Full-size files** — Library images download as the original file (`=s0`); chat images are saved full-size as PNG.
 - **Hold to copy** — hold a thumbnail for half a second to copy the full-size image to your clipboard.
-- **Image cleaner** — optional: strip metadata, remove the Gemini sparkle logo, or degrade invisible watermarks (SynthID-style) before saving. Choose Off, Metadata only, Light, Medium, or Strong degradation.
 - **10 languages** — English, Tiếng Việt, Español, Français, Deutsch, Português (Brasil), Bahasa Indonesia, 日本語， 한국어， 中文（简体）. The UI follows your Chrome language.
 - **Private by design** — runs only on `gemini.google.com`, downloads only from Google's `lh3` image hosts, collects nothing. See [PRIVACY.md](PRIVACY.md).
 
@@ -86,8 +85,7 @@ Security: the background script only accepts messages from this extension itself
 | `background.js` | Downloads files with `chrome.downloads` (up to 3 at a time) and fetches thumbnails for the Side Panel |
 | `utils.js` | Shared helpers: URL checks, full-size URL conversion, file naming |
 | `content.js` | Reads the image list on the Gemini page and exports chat images (draws nothing on the page) |
-| `cleaner.js` | Image provenance cleaner: metadata strip, logo detection & inpaint, watermark degradation presets (mild / medium / strong) |
-| `sidepanel.html` / `.css` / `.js` | Selection, download, and cleaner UI |
+| `sidepanel.html` / `.css` / `.js` | Selection and download UI |
 | `_locales/` | UI strings for 10 languages |
 | `icons/` | Extension icons (16, 32, 48, 128 px) |
 | `images/` | README demo screenshots |
