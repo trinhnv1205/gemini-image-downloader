@@ -61,6 +61,12 @@ function downloadOne(item) {
         // Past the timeout but still running in the browser: count it as started, not as a failure.
         const timer = setTimeout(() => finish(true), ITEM_TIMEOUT_MS);
         chrome.downloads.onChanged.addListener(listener);
+        // A small image can finish before the listener is there; without this it waited for the timeout.
+        chrome.downloads.search({ id: downloadId }, (found) => {
+          const state = found && found[0] && found[0].state;
+          if (state === 'complete') finish(true);
+          else if (state === 'interrupted') finish(false);
+        });
       }
     );
   });

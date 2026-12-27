@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "Download fehlgeschlagen: $1"
   },
-  "cleanHint": {
-    "message": "Entfernt Metadaten und optional das Logo in der Ecke oder verschlechtert die Pixel vor dem Speichern"
+  "moreTitle": {
+    "message": "Mehr Kostenloses von uns"
   },
-  "cleanRemoveLogo": {
-    "message": "Logo entfernen"
+  "promoCat": {
+    "message": "Eine kleine 3D-Katze, die in deinem Browser wohnt"
   },
-  "cleanLabel": {
-    "message": "Reinigen"
+  "promoFarm": {
+    "message": "Gemütliches Farmspiel in Wachsmalstift-Optik, direkt im Browser"
   },
-  "cleanOff": {
-    "message": "Aus"
+  "promoPencil": {
+    "message": "Handgezeichnete Strategieschlachten, direkt im Browser"
   },
-  "cleanMetadata": {
-    "message": "Nur Metadaten"
-  },
-  "cleanMild": {
-    "message": "Leicht"
-  },
-  "cleanMedium": {
-    "message": "Mittel"
-  },
-  "cleanStrong": {
-    "message": "Stark"
+  "imageFailed": {
+    "message": "Laden fehlgeschlagen"
   }
 }

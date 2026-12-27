@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "Unduhan gagal: $1"
   },
-  "cleanHint": {
-    "message": "Menghapus metadata dan secara opsional menghapus logo sudut atau menurunkan kualitas piksel sebelum menyimpan"
+  "moreTitle": {
+    "message": "Karya gratis kami lainnya"
   },
-  "cleanRemoveLogo": {
-    "message": "Hapus logo"
+  "promoCat": {
+    "message": "Kucing 3D mungil yang tinggal di browser Anda"
   },
-  "cleanLabel": {
-    "message": "Bersihkan"
+  "promoFarm": {
+    "message": "Game kebun bergaya krayon, main di browser"
   },
-  "cleanOff": {
-    "message": "Matikan"
+  "promoPencil": {
+    "message": "Pertempuran strategi gambar tangan, main di browser"
   },
-  "cleanMetadata": {
-    "message": "Hanya metadata"
-  },
-  "cleanMild": {
-    "message": "Ringan"
-  },
-  "cleanMedium": {
-    "message": "Sedang"
-  },
-  "cleanStrong": {
-    "message": "Kuat"
+  "imageFailed": {
+    "message": "Gagal dimuat"
   }
 }

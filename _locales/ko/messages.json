@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "다운로드 실패: $1"
   },
-  "cleanHint": {
-    "message": "메타데이터를 제거하고 선택적으로 모서리 로고를 제거하거나 저장 전에 픽셀을 저하시킵니다"
+  "moreTitle": {
+    "message": "우리가 만든 다른 무료 작품"
   },
-  "cleanRemoveLogo": {
-    "message": "로고 제거"
+  "promoCat": {
+    "message": "브라우저에 사는 작은 3D 고양이"
   },
-  "cleanLabel": {
-    "message": "정리"
+  "promoFarm": {
+    "message": "크레용으로 그린 아늑한 농장 게임, 브라우저에서 플레이"
   },
-  "cleanOff": {
-    "message": "끄기"
+  "promoPencil": {
+    "message": "손으로 그린 전략 전투, 브라우저에서 플레이"
   },
-  "cleanMetadata": {
-    "message": "메타데이터만"
-  },
-  "cleanMild": {
-    "message": "약함"
-  },
-  "cleanMedium": {
-    "message": "중간"
-  },
-  "cleanStrong": {
-    "message": "강함"
+  "imageFailed": {
+    "message": "불러오지 못했습니다"
   }
 }

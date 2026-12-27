@@ -131,28 +131,19 @@
   "downloadFailedWith": {
     "message": "ダウンロードに失敗しました: $1"
   },
-  "cleanHint": {
-    "message": "メタデータを削除し、オプションでコーナーロゴを削除するか、保存する前にピクセルを低下させます"
+  "moreTitle": {
+    "message": "私たちのほかの無料作品"
   },
-  "cleanRemoveLogo": {
-    "message": "ロゴを削除"
+  "promoCat": {
+    "message": "ブラウザに住む小さな3Dネコ"
   },
-  "cleanLabel": {
-    "message": "クリーン"
+  "promoFarm": {
+    "message": "クレヨン画のほのぼの農場ゲーム。ブラウザで遊べます"
   },
-  "cleanOff": {
-    "message": "オフ"
+  "promoPencil": {
+    "message": "手描きの戦略バトル。ブラウザで遊べます"
   },
-  "cleanMetadata": {
-    "message": "メタデータのみ"
-  },
-  "cleanMild": {
-    "message": "軽い"
-  },
-  "cleanMedium": {
-    "message": "中"
-  },
-  "cleanStrong": {
-    "message": "強い"
+  "imageFailed": {
+    "message": "読み込めませんでした"
   }
 }
